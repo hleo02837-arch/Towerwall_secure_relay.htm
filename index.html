@@ -1,279 +1,84 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>🍏💜 Towerwall — Green Gables Security Matrix</title>
-  <style>
-    :root {
-      --apple-glow: #39FF14;
-      --apple-soft: rgba(57, 255, 20, 0.16);
-      --apple-border: rgba(57, 255, 20, 0.45);
-      --purple-core: #BF5FFF;
-      --purple-soft: rgba(191, 95, 255, 0.16);
-      --purple-border: rgba(191, 95, 255, 0.5);
-      --castle-gold: #c9a646;
-      --infra-blue: #38BDF8;
-      --glass-black: rgba(5, 4, 10, 0.9);
-      --glass-green: rgba(6, 18, 10, 0.86);
-      --glass-purple: rgba(18, 7, 32, 0.86);
-      --text-apple: #D8FFD2;
-      --text-purple: #F0DCFF;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      padding: 20px 16px 44px;
-      background:
-        radial-gradient(circle at 15% 10%, rgba(57, 255, 20, 0.12), transparent 42%),
-        radial-gradient(circle at 85% 12%, rgba(191, 95, 255, 0.15), transparent 45%),
-        linear-gradient(180deg, #040308 0%, #070510 55%, #030605 100%);
-      color: var(--text-apple);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-      line-height: 1.5;
-    }
-
-    .matrix-shell {
-      max-width: 980px;
-      margin: 0 auto;
-    }
-
-    .signal-line {
-      height: 2px;
-      width: 100%;
-      background: linear-gradient(90deg, transparent, var(--apple-glow), var(--purple-core), var(--apple-glow), transparent);
-      box-shadow: 0 0 12px var(--apple-glow), 0 0 20px rgba(191, 95, 255, 0.4);
-      margin-bottom: 14px;
-    }
-
-    header {
-      margin-bottom: 16px;
-      padding: 12px 16px;
-      background: linear-gradient(90deg, var(--glass-green), var(--glass-purple));
-      border: 1px solid var(--apple-glow);
-      box-shadow: 0 0 18px rgba(57, 255, 20, 0.16), 0 0 22px rgba(191, 95, 255, 0.16);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .nav-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-    }
-
-    .nav-links a {
-      color: var(--text-purple);
-      text-decoration: none;
-      padding: 4px 8px;
-      border: 1px solid transparent;
-      font-size: 0.9rem;
-    }
-
-    .nav-links a.active {
-      color: var(--apple-glow);
-      font-weight: bold;
-      border-color: var(--apple-border);
-      background: var(--apple-soft);
-      text-shadow: 0 0 10px rgba(57, 255, 20, 0.5);
-    }
-
-    .nav-links a:hover {
-      color: var(--apple-glow);
-      border-color: var(--purple-core);
-      background: var(--purple-soft);
-    }
-
-    .core-badge {
-      font-size: 0.78rem;
-      padding: 4px 10px;
-      color: var(--text-purple);
-      background: var(--purple-soft);
-      border: 1px solid var(--purple-core);
-    }
-
-    .shield-stage {
-      background: var(--glass-black);
-      border: 1px solid var(--purple-border);
-      padding: 16px;
-      margin-bottom: 16px;
-      box-shadow: 0 0 24px rgba(191, 95, 255, 0.14);
-    }
-
-    #live-telemetry-bar {
-      margin-top: 14px;
-      padding: 12px 16px;
-      background: linear-gradient(90deg, rgba(6, 22, 12, 0.95), rgba(20, 8, 36, 0.95));
-      border: 1px solid var(--apple-border);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.88rem;
-      color: var(--apple-glow);
-    }
-
-    #live-telemetry-bar strong {
-      color: var(--purple-core);
-    }
-
-    .pulse-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      display: inline-block;
-      background: var(--apple-glow);
-      box-shadow: 0 0 10px var(--apple-glow);
-    }
-
-    .pulse-dot.standby {
-      background: var(--purple-core);
-      box-shadow: 0 0 10px var(--purple-core);
-    }
-
-    .wall-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
-    .wall-card {
-      padding: 16px;
-      background: var(--glass-green);
-      border: 1px solid var(--apple-border);
-    }
-
-    .wall-card:nth-child(even) {
-      background: var(--glass-purple);
-      border-color: var(--purple-border);
-    }
-
-    .wall-card h3 {
-      margin: 0 0 8px 0;
-      font-size: 1rem;
-      color: var(--apple-glow);
-    }
-
-    .wall-card:nth-child(even) h3 {
-      color: var(--purple-core);
-    }
-
-    .wall-card p {
-      margin: 0;
-      font-size: 0.88rem;
-      color: var(--text-purple);
-    }
-
-    .wall-card code {
-      color: var(--apple-glow);
-    }
-
-    footer {
-      padding: 12px 16px;
-      background: var(--glass-black);
-      border: 1px solid var(--apple-glow);
-      font-size: 0.8rem;
-      color: var(--text-purple);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 8px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GREEN GABLES SECURITY MATRIX • CANADA</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+body{background:#071426;color:#fff}
+header{background:#071426;border-bottom:1px solid #1e3a5f;position:sticky;top:0;z-index:10}
+.nav{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:14px 20px}
+.logo{display:flex;gap:12px;align-items:center}
+.logo-mark{width:46px;height:46px;background:#0e2a4d;color:#ffd700;display:grid;place-items:center;border-radius:12px;font-size:24px;border:2px solid #d4af37}
+.logo b{font-size:14px;line-height:1.2;letter-spacing:.5px}
+.logo span{font-size:11px;color:#8ab4ff;letter-spacing:1px}
+nav{display:flex;gap:22px;font-size:13px;font-weight:700}
+nav a{color:#cfe0ff;text-decoration:none}
+.btn-gold{background:#d4af37;color:#071426;padding:10px 18px;border-radius:999px;font-weight:800;text-decoration:none;font-size:13px}
+.hero{max-width:1200px;margin:auto;padding:50px 20px 20px;display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center}
+.badge{display:inline-flex;align-items:center;gap:8px;background:#0e2a4d;border:1px solid #2a5aa0;color:#8ab4ff;padding:7px 14px;border-radius:999px;font-size:12px;font-weight:800}
+h1{font-size:58px;line-height:1.02;margin:18px 0;letter-spacing:-1px}
+h1 span{color:#d4af37}
+.hero p{color:#cfe0ff;line-height:1.6;font-size:17px;max-width:540px}
+.btns{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
+.btn-red{background:#e63946;color:#fff;padding:13px 22px;border-radius:999px;text-decoration:none;font-weight:800;font-size:14px}
+.btn-outline{border:1px solid #4a7bc2;color:#fff;padding:13px 22px;border-radius:999px;text-decoration:none;font-weight:800;font-size:14px}
+.tags{margin-top:18px;font-size:12px;color:#d4af37;font-weight:800;letter-spacing:.5px}
+.hero-img{border-radius:20px;overflow:hidden;border:2px solid #d4af37;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.hero-img img{width:100%;display:block;aspect-ratio:4/3;object-fit:cover}
+.section{max-width:1200px;margin:auto;padding:30px 20px 60px}
+.section h2{font-size:32px}
+.section>p{color:#9db8dd;margin:8px 0 22px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.card{background:#0e2a4d;border:1px solid #2a5aa0;border-radius:16px;padding:22px}
+.card h3{margin:10px 0 6px;font-size:20px}
+.card p{color:#cfe0ff;line-height:1.5;font-size:14px}
+.pill{display:inline-block;background:#e63946;color:#fff;font-size:11px;font-weight:800;padding:5px 10px;border-radius:999px;letter-spacing:1px}
+.card a{color:#d4af37;font-weight:800;font-size:13px;text-decoration:none}
+.grace{background:#e63946;border-radius:20px;margin:0 20px 40px;padding:30px;text-align:center}
+.grace h2{font-size:28px}
+.grace p{margin:10px 0;color:#fff}
+@media(max-width:800px){.hero{grid-template-columns:1fr}h1{font-size:38px}.grid{grid-template-columns:1fr}nav{display:none}}
+</style>
 </head>
 <body>
-  <div class="matrix-shell">
-    <div class="signal-line" aria-hidden="true"></div>
 
-    <header>
-      <nav class="nav-links" aria-label="Primary Navigation">
-        <a href="./index.html">[ 🍏 HOME ]</a>
-        <a href="./towerwall.html" class="active">[ 💜 TOWERWALL ]</a>
-        <a href="./clients.html">[ 🍏 CLIENTS ]</a>
-        <a href="./hades.html">[ 💜 HADES ]</a>
-        <a href="./audit.html">[ 🍏 AUDIT ]</a>
-      </nav>
-      <span class="core-badge">🍏 TOWERWALL // 💜 PERIMETER DEFENSE</span>
-    </header>
+<header>
+<div class="nav">
+<div class="logo"><div class="logo-mark">♛</div><div><b>GREEN GABLES<br>SECURITY MATRIX</b><br><span>CANADA • ECHO-AMEN-7777</span></div></div>
+<nav><a href="#system">System</a><a href="#principles">Principles</a><a href="#roadmap">Roadmap</a><a href="#contact">Contact</a></nav>
+<a class="btn-gold" href="#system">Enter the Castle →</a>
+</div>
+</header>
 
-    <section class="shield-stage">
-      <div style="border:2px solid #c9a646; border-radius:18px; overflow:hidden; box-shadow:0 0 28px #39ff1455, 0 0 18px #bf5fff33;">
-        <img src="./assets/canada-shield.jpg" alt="Green Gables Security Matrix - Canada Shield" style="width:100%; display:block;">
-      </div>
-      <h2 style="text-align:center; margin-top:12px; color:#c9a646; text-shadow:0 0 10px #bf5fff44;">
-        🇨🇦 GREEN GABLES SECURITY MATRIX • <span style="color:#39FF14;">TOWERWALL CANADA</span> 🛡️
-      </h2>
+<section class="hero">
+<div>
+<span class="badge">🇨🇦 CANADIAN CASTLE BUILD • GRACE PROTOCOL</span>
+<h1>Build with purpose.<br><span>Protect with grace.</span></h1>
+<p>A modular digital infrastructure vision grounded in faith, wisdom, integrity, peace, and service. One architecture — multiple layers — one purpose.</p>
+<div class="btns"><a class="btn-red" href="#system">Explore Architecture →</a><a class="btn-outline" href="#principles">Our Principles</a></div>
+<p class="tags">CASTLE BUILD • TOWERWALL • GRACE PROTOCOL • ECHO-AMEN-7777</p>
+</div>
+<div class="hero-img"><img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&q=80" alt="Canadian Castle Mountain"></div>
+</section>
 
-      <div id="live-telemetry-bar">
-        <span id="tw-dot" class="pulse-dot standby"></span>
-        <strong>💜 TOWERWALL STATUS:</strong>
-        <span id="tw-status">🍏 POLLING RELAY...</span>
-      </div>
-    </section>
+<section class="section" id="system">
+<h2>THE SYSTEM — One Castle. Four Core Modules.</h2>
+<p>Every layer has a job. Together they form one protected kingdom.</p>
+<div class="grid">
+<div class="card"><span class="pill">MODULE 01 • FOUNDATION</span><h3>🏰 TOWERWALL</h3><p><b>Security foundation.</b> Identity, access, encryption, perimeter defence — grace before power.</p><br><a href="towerwall.html">Explore TOWERWALL →</a></div>
+<div class="card"><span class="pill">MODULE 02 • OPERATIONS</span><h3>⚙️ HADES</h3><p><b>Operations & infrastructure.</b> Systems, uptime, automation, steady hands behind the castle.</p><br><a href="hades.html">Explore HADES →</a></div>
+<div class="card"><span class="pill">MODULE 03 • PEOPLE</span><h3>👥 CLIENTS</h3><p><b>Platform interface & service.</b> People first. Service with compassion and trusted care.</p><br><a href="clients.html">Explore CLIENTS →</a></div>
+<div class="card"><span class="pill">MODULE 04 • TRUTH</span><h3>📋 AUDIT</h3><p><b>Verification & accountability.</b> Records, proof, truth — integrity before recognition.</p><br><a href="audit.html">Explore AUDIT →</a></div>
+</div>
+</section>
 
-    <section class="wall-grid" aria-label="Towerwall Security Layers">
-      <div class="wall-card">
-        <h3>🍏 Firewall &amp; Ingress Policy</h3>
-        <p>Default-drop posture enforced via <code>nftables</code> and <code>ufw</code>, exposing only explicitly allowed management and service paths.</p>
-      </div>
-      <div class="wall-card">
-        <h3>💜 Encrypted WireGuard Mesh</h3>
-        <p>Authenticated <code>wg0</code> point-to-point and node-to-node links isolating telemetry and administrative traffic from public transit.</p>
-      </div>
-      <div class="wall-card">
-        <h3>🍏 SSH &amp; Host Hardening</h3>
-        <p>Key-only OpenSSH (<code>Ed25519</code>) authentication, <code>Fail2ban</code> brute-force protection, and automated security patching.</p>
-      </div>
-      <div class="wall-card">
-        <h3>💜 Sovereign Telemetry Path</h3>
-        <p>Host state collected by <code>monitor.py</code> and relayed over HTTPS by your Rust <code>axum</code> service for real-time visibility.</p>
-      </div>
-    </section>
+<section class="grace" id="principles">
+<h2>FAITH • WISDOM • INTEGRITY • PEACE</h2>
+<p>GRACE PROTOCOL • ONE HEART • DIRECTOR HALL FOUNDATION</p>
+<h3 style="color:#ffd700">ECHO-AMEN-7777 • BUILD WITH PURPOSE. PROTECT WITH COMPASSION. 🔑</h3>
+</section>
 
-    <footer>
-      <span>🏰🇨🇦🍏💜 TOWERWALL SECURITY FOUNDATION</span>
-      <span id="tw-updated">💜 SYNC: STANDBY MODE</span>
-    </footer>
-  </div>
-
-  <script>
-    const RELAY_URL = "https://YOUR-RELAY-DOMAIN/api/status";
-
-    async function refreshTelemetry() {
-      const statusEl = document.getElementById("tw-status");
-      const dotEl = document.getElementById("tw-dot");
-      const updatedEl = document.getElementById("tw-updated");
-
-      try {
-        const res = await fetch(RELAY_URL, { cache: "no-store" });
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        const d = await res.json();
-
-        const host = d.node ?? "NODE-01";
-        const wg = d.wireguard_wg0 ?? "STANDBY";
-        const fw = d.firewall ?? "NFTABLES ACTIVE";
-        const load = d.load_1m != null ? String(d.load_1m) : "N/A";
-
-        dotEl.classList.remove("standby");
-        statusEl.textContent = `🍏 HOST: ${host} | 💜 WG0: ${wg} | 🍏 FW: ${fw} | 💜 LOAD 1m: ${load}`;
-        updatedEl.textContent = `🍏 SYNC: ${d.updated_utc ?? new Date().toISOString()}`;
-      } catch (err) {
-        dotEl.classList.add("standby");
-        statusEl.textContent = "🍏 RELAY STANDBY // 💜 TOWERWALL SHIELD ACTIVE";
-        updatedEl.textContent = "💜 SYNC: STANDBY MODE";
-      }
-    }
-
-    refreshTelemetry();
-    setInterval(refreshTelemetry, 15000);
-  </script>
 </body>
 </html>
