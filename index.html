@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>🍏💜 Green Gables Security Matrix — Towerwall</title>
+  <title>🍏💜 Towerwall — Green Gables Security Matrix</title>
   <style>
     :root {
       --apple-glow: #39FF14;
@@ -13,11 +13,11 @@
       --purple-core: #BF5FFF;
       --purple-soft: rgba(191, 95, 255, 0.16);
       --purple-border: rgba(191, 95, 255, 0.5);
-      --castle-gold: #FACC15;
+      --castle-gold: #c9a646;
       --infra-blue: #38BDF8;
-      --glass-black: rgba(5, 4, 10, 0.88);
-      --glass-green: rgba(6, 18, 10, 0.85);
-      --glass-purple: rgba(18, 7, 32, 0.85);
+      --glass-black: rgba(5, 4, 10, 0.9);
+      --glass-green: rgba(6, 18, 10, 0.86);
+      --glass-purple: rgba(18, 7, 32, 0.86);
       --text-apple: #D8FFD2;
       --text-purple: #F0DCFF;
     }
@@ -49,12 +49,6 @@
       background: linear-gradient(90deg, transparent, var(--apple-glow), var(--purple-core), var(--apple-glow), transparent);
       box-shadow: 0 0 12px var(--apple-glow), 0 0 20px rgba(191, 95, 255, 0.4);
       margin-bottom: 14px;
-      animation: signalPulse 3.5s ease-in-out infinite;
-    }
-
-    @keyframes signalPulse {
-      0%, 100% { opacity: 0.7; filter: hue-rotate(0deg); }
-      50% { opacity: 1; filter: hue-rotate(12deg); }
     }
 
     header {
@@ -62,7 +56,7 @@
       padding: 12px 16px;
       background: linear-gradient(90deg, var(--glass-green), var(--glass-purple));
       border: 1px solid var(--apple-glow);
-      box-shadow: 0 0 18px rgba(57, 255, 20, 0.18), 0 0 24px rgba(191, 95, 255, 0.16);
+      box-shadow: 0 0 18px rgba(57, 255, 20, 0.16), 0 0 22px rgba(191, 95, 255, 0.16);
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -82,7 +76,6 @@
       padding: 4px 8px;
       border: 1px solid transparent;
       font-size: 0.9rem;
-      transition: all 0.15s ease;
     }
 
     .nav-links a.active {
@@ -90,7 +83,7 @@
       font-weight: bold;
       border-color: var(--apple-border);
       background: var(--apple-soft);
-      text-shadow: 0 0 10px rgba(57, 255, 20, 0.55);
+      text-shadow: 0 0 10px rgba(57, 255, 20, 0.5);
     }
 
     .nav-links a:hover {
@@ -105,25 +98,21 @@
       color: var(--text-purple);
       background: var(--purple-soft);
       border: 1px solid var(--purple-core);
-      box-shadow: 0 0 12px rgba(191, 95, 255, 0.25);
     }
 
-    .hero-frame {
+    .shield-stage {
       background: var(--glass-black);
-      border: 1px solid var(--apple-glow);
-      box-shadow: 0 0 24px rgba(57, 255, 20, 0.14), inset 0 0 24px rgba(191, 95, 255, 0.08);
+      border: 1px solid var(--purple-border);
+      padding: 16px;
       margin-bottom: 16px;
-    }
-
-    .hero-frame img {
-      width: 100%;
-      display: block;
-      border-bottom: 1px solid var(--purple-core);
+      box-shadow: 0 0 24px rgba(191, 95, 255, 0.14);
     }
 
     #live-telemetry-bar {
+      margin-top: 14px;
       padding: 12px 16px;
       background: linear-gradient(90deg, rgba(6, 22, 12, 0.95), rgba(20, 8, 36, 0.95));
+      border: 1px solid var(--apple-border);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -134,7 +123,6 @@
 
     #live-telemetry-bar strong {
       color: var(--purple-core);
-      text-shadow: 0 0 8px rgba(191, 95, 255, 0.45);
     }
 
     .pulse-dot {
@@ -151,118 +139,42 @@
       box-shadow: 0 0 10px var(--purple-core);
     }
 
-    .telemetry-grid {
+    .wall-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 12px;
       margin-bottom: 16px;
     }
 
-    .t-card {
-      padding: 12px 14px;
+    .wall-card {
+      padding: 16px;
       background: var(--glass-green);
       border: 1px solid var(--apple-border);
     }
 
-    .t-card:nth-child(even) {
+    .wall-card:nth-child(even) {
       background: var(--glass-purple);
       border-color: var(--purple-border);
     }
 
-    .t-label {
-      font-size: 0.74rem;
-      color: var(--purple-core);
-      text-transform: uppercase;
-      margin-bottom: 4px;
-    }
-
-    .t-value {
-      font-size: 1rem;
-      font-weight: bold;
-      color: var(--apple-glow);
-      text-shadow: 0 0 8px rgba(57, 255, 20, 0.25);
-    }
-
-    .module-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
-    .mod-card {
-      display: block;
-      padding: 15px;
-      background: var(--glass-black);
-      border: 1px solid var(--apple-border);
-      color: var(--text-apple);
-      text-decoration: none;
-      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .mod-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--purple-core);
-      box-shadow: 0 0 16px rgba(191, 95, 255, 0.28), 0 0 12px rgba(57, 255, 20, 0.2);
-    }
-
-    .mod-card strong {
-      display: block;
-      color: var(--apple-glow);
-      font-size: 0.98rem;
-      margin-bottom: 6px;
-    }
-
-    .mod-card:hover strong {
-      color: var(--purple-core);
-    }
-
-    .mod-card span {
-      display: block;
-      font-size: 0.85rem;
-      color: var(--text-purple);
-    }
-
-    .core-panel {
-      padding: 16px;
-      margin-bottom: 16px;
-      background: linear-gradient(135deg, var(--glass-green), var(--glass-purple));
-      border: 1px solid var(--purple-core);
-      box-shadow: 0 0 20px rgba(191, 95, 255, 0.14);
-    }
-
-    .core-panel h1 {
+    .wall-card h3 {
       margin: 0 0 8px 0;
-      font-size: 1.2rem;
+      font-size: 1rem;
       color: var(--apple-glow);
     }
 
-    .core-panel p {
-      margin: 0 0 10px 0;
-      font-size: 0.9rem;
+    .wall-card:nth-child(even) h3 {
+      color: var(--purple-core);
+    }
+
+    .wall-card p {
+      margin: 0;
+      font-size: 0.88rem;
       color: var(--text-purple);
     }
 
-    .core-panel ul {
-      margin: 0;
-      padding-left: 20px;
-      font-size: 0.88rem;
-    }
-
-    .core-panel li {
-      margin-bottom: 5px;
-    }
-
-    .core-panel code {
+    .wall-card code {
       color: var(--apple-glow);
-    }
-
-    .key-gold {
-      color: var(--castle-gold);
-    }
-
-    .key-blue {
-      color: var(--infra-blue);
     }
 
     footer {
@@ -284,82 +196,52 @@
 
     <header>
       <nav class="nav-links" aria-label="Primary Navigation">
-        <a href="./index.html" class="active">[ 🍏 HOME ]</a>
-        <a href="./towerwall.html">[ 💜 TOWERWALL ]</a>
+        <a href="./index.html">[ 🍏 HOME ]</a>
+        <a href="./towerwall.html" class="active">[ 💜 TOWERWALL ]</a>
         <a href="./clients.html">[ 🍏 CLIENTS ]</a>
         <a href="./hades.html">[ 💜 HADES ]</a>
         <a href="./audit.html">[ 🍏 AUDIT ]</a>
       </nav>
-      <span class="core-badge">🍏 #39FF14 // 💜 #BF5FFF // <span class="key-gold">👑 CASTLE</span></span>
+      <span class="core-badge">🍏 TOWERWALL // 💜 PERIMETER DEFENSE</span>
     </header>
 
-    <section class="hero-frame">
-      <img src="./assets/dreamer-canada.png" alt="Green Gables Security Matrix — Towerwall Canada" />
+    <section class="shield-stage">
+      <div style="border:2px solid #c9a646; border-radius:18px; overflow:hidden; box-shadow:0 0 28px #39ff1455, 0 0 18px #bf5fff33;">
+        <img src="./assets/canada-shield.jpg" alt="Green Gables Security Matrix - Canada Shield" style="width:100%; display:block;">
+      </div>
+      <h2 style="text-align:center; margin-top:12px; color:#c9a646; text-shadow:0 0 10px #bf5fff44;">
+        🇨🇦 GREEN GABLES SECURITY MATRIX • <span style="color:#39FF14;">TOWERWALL CANADA</span> 🛡️
+      </h2>
+
       <div id="live-telemetry-bar">
         <span id="tw-dot" class="pulse-dot standby"></span>
-        <strong>💜 MATRIX SIGNAL:</strong>
-        <span id="tw-status">🍏 INITIALIZING RELAY POLL...</span>
+        <strong>💜 TOWERWALL STATUS:</strong>
+        <span id="tw-status">🍏 POLLING RELAY...</span>
       </div>
     </section>
 
-    <section class="telemetry-grid" aria-label="Live Telemetry">
-      <div class="t-card">
-        <div class="t-label">🍏 Active Node</div>
-        <div class="t-value" id="m-node">STANDBY</div>
+    <section class="wall-grid" aria-label="Towerwall Security Layers">
+      <div class="wall-card">
+        <h3>🍏 Firewall &amp; Ingress Policy</h3>
+        <p>Default-drop posture enforced via <code>nftables</code> and <code>ufw</code>, exposing only explicitly allowed management and service paths.</p>
       </div>
-      <div class="t-card">
-        <div class="t-label">💜 WireGuard (wg0)</div>
-        <div class="t-value" id="m-wg">STANDBY</div>
+      <div class="wall-card">
+        <h3>💜 Encrypted WireGuard Mesh</h3>
+        <p>Authenticated <code>wg0</code> point-to-point and node-to-node links isolating telemetry and administrative traffic from public transit.</p>
       </div>
-      <div class="t-card">
-        <div class="t-label">🍏 Firewall Posture</div>
-        <div class="t-value" id="m-fw">ACTIVE</div>
+      <div class="wall-card">
+        <h3>🍏 SSH &amp; Host Hardening</h3>
+        <p>Key-only OpenSSH (<code>Ed25519</code>) authentication, <code>Fail2ban</code> brute-force protection, and automated security patching.</p>
       </div>
-      <div class="t-card">
-        <div class="t-label">💜 1m Load / Uptime</div>
-        <div class="t-value" id="m-load">-- / --</div>
+      <div class="wall-card">
+        <h3>💜 Sovereign Telemetry Path</h3>
+        <p>Host state collected by <code>monitor.py</code> and relayed over HTTPS by your Rust <code>axum</code> service for real-time visibility.</p>
       </div>
-      <div class="t-card">
-        <div class="t-label">🍏 Memory / Disk</div>
-        <div class="t-value" id="m-mem">-- / --</div>
-      </div>
-    </section>
-
-    <section class="module-grid" aria-label="Matrix Modules">
-      <a href="./towerwall.html" class="mod-card">
-        <strong>[ 🍏 TOWERWALL ]</strong>
-        <span>💜 Perimeter defense, WireGuard tunnels, and hardened firewall rules.</span>
-      </a>
-      <a href="./hades.html" class="mod-card">
-        <strong>[ 💜 HADES ]</strong>
-        <span>🍏 systemd daemons, service health, and live host telemetry.</span>
-      </a>
-      <a href="./clients.html" class="mod-card">
-        <strong>[ 🍏 CLIENTS ]</strong>
-        <span>💜 Managed nodes, client onboarding, and live status visibility.</span>
-      </a>
-      <a href="./audit.html" class="mod-card">
-        <strong>[ 💜 AUDIT ]</strong>
-        <span>🍏 Verification checks, security logs, and accountability records.</span>
-      </a>
-    </section>
-
-    <section class="core-panel">
-      <h1>🍏💜 GREEN GABLES SECURITY MATRIX — THE CODE GLOWS</h1>
-      <p>
-        Sovereign Canadian security monitoring and network hardening where <strong style="color: var(--apple-glow);">#39FF14</strong> signals run through <strong style="color: var(--purple-core);">#BF5FFF</strong> intelligence.
-      </p>
-      <ul>
-        <li><strong>🍏 Active Signal:</strong> <code>monitor.py</code> host collector polling system state under <code>systemd</code>.</li>
-        <li><strong>💜 Matrix Core:</strong> Rust (<code>axum</code> / <code>tokio</code>) relay serving live telemetry over HTTPS.</li>
-        <li><strong><span class="key-blue">🔵 Infrastructure:</span></strong> Encrypted <code>WireGuard</code> mesh backed by strict <code>nftables</code> / <code>ufw</code> rules.</li>
-        <li><strong><span class="key-gold">👑 Castle Build:</span></strong> Canadian stewardship, accountability, and durable architecture.</li>
-      </ul>
     </section>
 
     <footer>
-      <span>🏰🇨🇦🍏💜 GREEN GABLES SECURITY MATRIX</span>
-      <span id="tw-updated">💜 SYNC: STATIC READY</span>
+      <span>🏰🇨🇦🍏💜 TOWERWALL SECURITY FOUNDATION</span>
+      <span id="tw-updated">💜 SYNC: STANDBY MODE</span>
     </footer>
   </div>
 
@@ -380,28 +262,13 @@
         const wg = d.wireguard_wg0 ?? "STANDBY";
         const fw = d.firewall ?? "NFTABLES ACTIVE";
         const load = d.load_1m != null ? String(d.load_1m) : "N/A";
-        const uptime = d.uptime ?? "N/A";
-        const mem =
-          d.mem_used_mib != null && d.mem_total_mib != null
-            ? `${d.mem_used_mib}/${d.mem_total_mib} MiB`
-            : "N/A";
-        const disk =
-          d.disk_used_gib != null && d.disk_total_gib != null
-            ? `${d.disk_used_gib}/${d.disk_total_gib} GiB`
-            : "N/A";
 
         dotEl.classList.remove("standby");
         statusEl.textContent = `🍏 HOST: ${host} | 💜 WG0: ${wg} | 🍏 FW: ${fw} | 💜 LOAD 1m: ${load}`;
-
-        document.getElementById("m-node").textContent = host;
-        document.getElementById("m-wg").textContent = wg;
-        document.getElementById("m-fw").textContent = fw;
-        document.getElementById("m-load").textContent = `${load} / ${uptime}`;
-        document.getElementById("m-mem").textContent = `${mem} | ${disk}`;
         updatedEl.textContent = `🍏 SYNC: ${d.updated_utc ?? new Date().toISOString()}`;
       } catch (err) {
         dotEl.classList.add("standby");
-        statusEl.textContent = "🍏 RELAY STANDBY // 💜 MATRIX CORE READY";
+        statusEl.textContent = "🍏 RELAY STANDBY // 💜 TOWERWALL SHIELD ACTIVE";
         updatedEl.textContent = "💜 SYNC: STANDBY MODE";
       }
     }
