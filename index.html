@@ -1,84 +1,138 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en-CA">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GREEN GABLES SECURITY MATRIX • CANADA</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07110b">
+<meta name="description" content="Towerwall — device posture, network visibility and read-only local telemetry inspection for Green Gables Security Matrix.">
+<title>Towerwall | Green Gables Security Matrix</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
-body{background:#071426;color:#fff}
-header{background:#071426;border-bottom:1px solid #1e3a5f;position:sticky;top:0;z-index:10}
-.nav{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:14px 20px}
-.logo{display:flex;gap:12px;align-items:center}
-.logo-mark{width:46px;height:46px;background:#0e2a4d;color:#ffd700;display:grid;place-items:center;border-radius:12px;font-size:24px;border:2px solid #d4af37}
-.logo b{font-size:14px;line-height:1.2;letter-spacing:.5px}
-.logo span{font-size:11px;color:#8ab4ff;letter-spacing:1px}
-nav{display:flex;gap:22px;font-size:13px;font-weight:700}
-nav a{color:#cfe0ff;text-decoration:none}
-.btn-gold{background:#d4af37;color:#071426;padding:10px 18px;border-radius:999px;font-weight:800;text-decoration:none;font-size:13px}
-.hero{max-width:1200px;margin:auto;padding:50px 20px 20px;display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center}
-.badge{display:inline-flex;align-items:center;gap:8px;background:#0e2a4d;border:1px solid #2a5aa0;color:#8ab4ff;padding:7px 14px;border-radius:999px;font-size:12px;font-weight:800}
-h1{font-size:58px;line-height:1.02;margin:18px 0;letter-spacing:-1px}
-h1 span{color:#d4af37}
-.hero p{color:#cfe0ff;line-height:1.6;font-size:17px;max-width:540px}
-.btns{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
-.btn-red{background:#e63946;color:#fff;padding:13px 22px;border-radius:999px;text-decoration:none;font-weight:800;font-size:14px}
-.btn-outline{border:1px solid #4a7bc2;color:#fff;padding:13px 22px;border-radius:999px;text-decoration:none;font-weight:800;font-size:14px}
-.tags{margin-top:18px;font-size:12px;color:#d4af37;font-weight:800;letter-spacing:.5px}
-.hero-img{border-radius:20px;overflow:hidden;border:2px solid #d4af37;box-shadow:0 20px 50px rgba(0,0,0,.5)}
-.hero-img img{width:100%;display:block;aspect-ratio:4/3;object-fit:cover}
-.section{max-width:1200px;margin:auto;padding:30px 20px 60px}
-.section h2{font-size:32px}
-.section>p{color:#9db8dd;margin:8px 0 22px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.card{background:#0e2a4d;border:1px solid #2a5aa0;border-radius:16px;padding:22px}
-.card h3{margin:10px 0 6px;font-size:20px}
-.card p{color:#cfe0ff;line-height:1.5;font-size:14px}
-.pill{display:inline-block;background:#e63946;color:#fff;font-size:11px;font-weight:800;padding:5px 10px;border-radius:999px;letter-spacing:1px}
-.card a{color:#d4af37;font-weight:800;font-size:13px;text-decoration:none}
-.grace{background:#e63946;border-radius:20px;margin:0 20px 40px;padding:30px;text-align:center}
-.grace h2{font-size:28px}
-.grace p{margin:10px 0;color:#fff}
-@media(max-width:800px){.hero{grid-template-columns:1fr}h1{font-size:38px}.grid{grid-template-columns:1fr}nav{display:none}}
+:root{color-scheme:dark;--bg:#07110b;--panel:#102018;--line:#344d2a;--green:#a6d608;--lime:#d2ff55;--purple:#b66cff;--gold:#d7b65a;--text:#f2f7ee;--muted:#aab9aa}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#a6d60818,transparent 34rem),radial-gradient(ellipse at 5% 25%,#b66cff12,transparent 30rem),var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:inherit;text-decoration:none}a:focus-visible,button:focus-visible,label.button:focus-within{outline:3px solid var(--lime);outline-offset:4px}.shell{width:min(1160px,calc(100% - 36px));margin:auto}.topline{height:3px;background:linear-gradient(90deg,var(--green),var(--purple),var(--gold))}
+header{position:sticky;top:0;z-index:5;background:#07110be8;backdrop-filter:blur(14px);border-bottom:1px solid #a6d60835}.nav{min-height:74px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:12px}.crest{width:44px;height:44px;display:grid;place-items:center;border:1px solid #a6d60888;border-radius:14px;background:#a6d60818;font-size:22px}.brand-name{font-size:.88rem;font-weight:900;letter-spacing:.08em}.brand-sub{font-size:.68rem;color:var(--muted);letter-spacing:.13em;text-transform:uppercase}.navlinks{display:flex;gap:22px;color:var(--muted);font-size:.9rem}.navlinks a:hover,.navlinks a.active{color:var(--lime)}.nav-cta,.button{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 17px;border-radius:999px;border:1px solid #a6d60888;background:#a6d60818;color:var(--lime);font-weight:800;font-size:.9rem;cursor:pointer}.button.primary{background:var(--green);color:#101807;border-color:var(--green)}.button.secondary{background:transparent;color:#d9baff;border-color:#b66cff88}
+.hero{padding:64px 0 36px}.eyebrow{font-size:.74rem;color:var(--lime);font-weight:850;letter-spacing:.19em;text-transform:uppercase}h1{font-size:clamp(2.3rem,5.2vw,4.1rem);line-height:1.02;letter-spacing:-.045em;margin:14px 0 18px}h1 span{color:var(--green)}.lead{max-width:680px;color:#c0cdbf;font-size:1.08rem;margin:0}
+.section{padding:28px 0}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.card{padding:22px;border-radius:20px;background:linear-gradient(160deg,#11251a,#0a150e);border:1px solid #a6d60838;box-shadow:0 10px 32px #0003;transition:border-color .2s,transform .2s}.card:hover{border-color:#a6d6a0;transform:translateY(-2px)}.card.purple{border-color:#b66cff55}.card.gold{border-color:#d7b65a55}.metric-label{font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}.metric-value{font-size:1.9rem;font-weight:900;margin:8px 0 4px;color:var(--lime)}.card.purple .metric-value{color:#d9baff}.card.gold .metric-value{color:var(--gold)}.metric-note{font-size:.82rem;color:var(--muted);margin:0}
+.panel{padding:26px;border-radius:24px;border:1px solid #b66cff55;background:linear-gradient(120deg,#b66cff12,#a6d6080c);display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:start}.panel h2{margin:0 0 8px;font-size:1.5rem}.panel p{margin:0 0 16px;color:var(--muted);font-size:.95rem}.actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}input[type="file"]{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.status-list{display:grid;gap:9px}.status-row{display:flex;justify-content:space-between;gap:12px;padding:11px 13px;border-radius:12px;background:#0004;border:1px solid #ffffff12;font-size:.88rem}.tag{color:var(--gold);font-size:.7rem;font-weight:900;letter-spacing:.07em;text-transform:uppercase;white-space:nowrap}.tag.pending{color:var(--purple)}.tag.verified{color:var(--lime)}
+pre{margin:0;padding:18px;border-radius:16px;background:#050c08;border:1px solid #a6d60835;color:#d7e6d1;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow:auto;max-height:320px}
+footer{margin-top:48px;border-top:1px solid #a6d60835;padding:24px 0 35px;color:var(--muted);font-size:.82rem}.footer-inner{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}.footer-mark{color:var(--lime);font-weight:900;letter-spacing:.07em}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.panel{grid-template-columns:1fr}}@media(max-width:620px){.shell{width:calc(100% - 26px)}.nav{min-height:66px}.navlinks{display:none}.grid{grid-template-columns:1fr}.panel{padding:19px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
 <body>
+<div class="topline"></div>
+<header><div class="shell nav">
+<a class="brand" href="index.html"><span class="crest" aria-hidden="true">🍏</span><span><span class="brand-name">GREEN GABLES</span><br><span class="brand-sub">Security Matrix · Canada</span></span></a>
+<nav class="navlinks" aria-label="Main navigation"><a href="index.html">Home</a><a class="active" href="towerwall.html">Towerwall</a><a href="hades.html">Hades</a><a href="audit.html">Audit</a></nav>
+<a class="nav-cta" href="index.html">← Matrix Home</a>
+</div></header>
 
-<header>
-<div class="nav">
-<div class="logo"><div class="logo-mark">♛</div><div><b>GREEN GABLES<br>SECURITY MATRIX</b><br><span>CANADA • ECHO-AMEN-7777</span></div></div>
-<nav><a href="#system">System</a><a href="#principles">Principles</a><a href="#roadmap">Roadmap</a><a href="#contact">Contact</a></nav>
-<a class="btn-gold" href="#system">Enter the Castle →</a>
-</div>
-</header>
-
-<section class="hero">
-<div>
-<span class="badge">🇨🇦 CANADIAN CASTLE BUILD • GRACE PROTOCOL</span>
-<h1>Build with purpose.<br><span>Protect with grace.</span></h1>
-<p>A modular digital infrastructure vision grounded in faith, wisdom, integrity, peace, and service. One architecture — multiple layers — one purpose.</p>
-<div class="btns"><a class="btn-red" href="#system">Explore Architecture →</a><a class="btn-outline" href="#principles">Our Principles</a></div>
-<p class="tags">CASTLE BUILD • TOWERWALL • GRACE PROTOCOL • ECHO-AMEN-7777</p>
-</div>
-<div class="hero-img"><img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&q=80" alt="Canadian Castle Mountain"></div>
+<main>
+<section class="shell hero">
+<div class="eyebrow">Module 01 · ECHO-AMEN-7777</div>
+<h1><span>TOWERWALL</span><br>Device posture &amp; visibility.</h1>
+<p class="lead">Read-only inspection layer for macOS, Linux, and Windows telemetry. Nothing is marked verified until a real JSON snapshot with a source and timestamp is loaded.</p>
 </section>
 
-<section class="section" id="system">
-<h2>THE SYSTEM — One Castle. Four Core Modules.</h2>
-<p>Every layer has a job. Together they form one protected kingdom.</p>
+<section class="shell section" aria-label="Live telemetry snapshot">
 <div class="grid">
-<div class="card"><span class="pill">MODULE 01 • FOUNDATION</span><h3>🏰 TOWERWALL</h3><p><b>Security foundation.</b> Identity, access, encryption, perimeter defence — grace before power.</p><br><a href="towerwall.html">Explore TOWERWALL →</a></div>
-<div class="card"><span class="pill">MODULE 02 • OPERATIONS</span><h3>⚙️ HADES</h3><p><b>Operations & infrastructure.</b> Systems, uptime, automation, steady hands behind the castle.</p><br><a href="hades.html">Explore HADES →</a></div>
-<div class="card"><span class="pill">MODULE 03 • PEOPLE</span><h3>👥 CLIENTS</h3><p><b>Platform interface & service.</b> People first. Service with compassion and trusted care.</p><br><a href="clients.html">Explore CLIENTS →</a></div>
-<div class="card"><span class="pill">MODULE 04 • TRUTH</span><h3>📋 AUDIT</h3><p><b>Verification & accountability.</b> Records, proof, truth — integrity before recognition.</p><br><a href="audit.html">Explore AUDIT →</a></div>
+<article class="card"><div class="metric-label">CPU Usage</div><div class="metric-value" id="cpu-val">—</div><p class="metric-note" id="cpu-note">Awaiting snapshot</p></article>
+<article class="card purple"><div class="metric-label">Memory Used</div><div class="metric-value" id="mem-val">—</div><p class="metric-note" id="mem-note">Awaiting snapshot</p></article>
+<article class="card gold"><div class="metric-label">Disk Used</div><div class="metric-value" id="disk-val">—</div><p class="metric-note" id="disk-note">Awaiting snapshot</p></article>
+<article class="card"><div class="metric-label">Open Sockets</div><div class="metric-value" id="sock-val">—</div><p class="metric-note" id="sock-note">Awaiting snapshot</p></article>
 </div>
 </section>
 
-<section class="grace" id="principles">
-<h2>FAITH • WISDOM • INTEGRITY • PEACE</h2>
-<p>GRACE PROTOCOL • ONE HEART • DIRECTOR HALL FOUNDATION</p>
-<h3 style="color:#ffd700">ECHO-AMEN-7777 • BUILD WITH PURPOSE. PROTECT WITH COMPASSION. 🔑</h3>
+<section class="shell section">
+<div class="panel">
+<div>
+<h2>Load local telemetry JSON</h2>
+<p>Select a read-only JSON file exported by <code>hall_validator.py</code> or <code>telemetry-macos.sh</code>. Files are parsed locally in your browser—nothing is uploaded.</p>
+<div class="actions">
+<label class="button primary" for="json-input">Select JSON snapshot</label>
+<input id="json-input" type="file" accept=".json,application/json">
+<button class="button secondary" id="clear-btn" type="button">Clear view</button>
+</div>
+</div>
+<div class="status-list" aria-label="Telemetry verification status">
+<div class="status-row"><span>Ingestion mode</span><span class="tag">Local read-only</span></div>
+<div class="status-row"><span>Source file</span><span class="tag pending" id="src-status">None loaded</span></div>
+<div class="status-row"><span>Snapshot timestamp</span><span class="tag pending" id="ts-status">Unknown</span></div>
+<div class="status-row"><span>Firewall verification</span><span class="tag pending" id="fw-status">Not verified</span></div>
+</div>
+</div>
 </section>
 
+<section class="shell section">
+<pre id="raw-json">{ "status": "no_snapshot_loaded", "message": "Select a local JSON telemetry file to inspect measured values." }</pre>
+</section>
+</main>
+
+<footer><div class="shell footer-inner"><span class="footer-mark">🍏 GREEN GABLES SECURITY MATRIX</span><span>🇨🇦 Canada · ECHO-AMEN-7777</span><span>Towerwall · Read-only telemetry view</span></div></footer>
+
+<script>
+const input = document.getElementById('json-input');
+const clearBtn = document.getElementById('clear-btn');
+const setText = (id, text, cls) => {
+  const el = document.getElementById(id);
+  el.textContent = text;
+  if (cls) el.className = 'tag ' + cls;
+};
+
+const resetView = () => {
+  ['cpu','mem','disk','sock'].forEach(k => {
+    document.getElementById(k + '-val').textContent = '—';
+    document.getElementById(k + '-note').textContent = 'Awaiting snapshot';
+  });
+  setText('src-status', 'None loaded', 'pending');
+  setText('ts-status', 'Unknown', 'pending');
+  setText('fw-status', 'Not verified', 'pending');
+  document.getElementById('raw-json').textContent = JSON.stringify({
+    status: 'no_snapshot_loaded',
+    message: 'Select a local JSON telemetry file to inspect measured values.'
+  }, null, 2);
+  input.value = '';
+};
+
+input.addEventListener('change', async (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  try {
+    const data = JSON.parse(await file.text());
+    const cpu = data.cpu_percent ?? data.cpu?.percent;
+    const mem = data.memory_percent ?? data.memory?.percent;
+    const disk = data.disk_percent ?? data.disk?.percent;
+    const sock = data.open_sockets ?? data.sockets?.count ?? (Array.isArray(data.sockets) ? data.sockets.length : undefined);
+
+    if (cpu !== undefined) {
+      document.getElementById('cpu-val').textContent = `${cpu}%`;
+      document.getElementById('cpu-note').textContent = 'Measured';
+    }
+    if (mem !== undefined) {
+      document.getElementById('mem-val').textContent = `${mem}%`;
+      document.getElementById('mem-note').textContent = 'Measured';
+    }
+    if (disk !== undefined) {
+      document.getElementById('disk-val').textContent = `${disk}%`;
+      document.getElementById('disk-note').textContent = 'Measured';
+    }
+    if (sock !== undefined) {
+      document.getElementById('sock-val').textContent = String(sock);
+      document.getElementById('sock-note').textContent = 'Measured';
+    }
+
+    setText('src-status', file.name, 'verified');
+    setText('ts-status', data.timestamp || 'Missing', data.timestamp ? 'verified' : 'pending');
+    setText('fw-status', data.firewall_status || 'Not verified', data.firewall_status ? 'verified' : 'pending');
+    document.getElementById('raw-json').textContent = JSON.stringify(data, null, 2);
+  } catch (err) {
+    setText('src-status', 'Invalid JSON', 'pending');
+    document.getElementById('raw-json').textContent = 'Could not parse JSON file: ' + err.message;
+  }
+});
+
+clearBtn.addEventListener('click', resetView);
+</script>
 </body>
 </html>
